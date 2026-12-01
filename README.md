@@ -1,5 +1,7 @@
 # attack-path-mapping-
 
+> **For learning purposes only. This tool has not been validated for industry or regulatory use.** It has not been through software validation of any kind (for example under 21 CFR Part 820 / ISO 13485 as a quality-system tool), its output has not been verified against any regulatory requirement, and its risk ratings, path rankings and reports can be incomplete or wrong. Do not use it to prepare a regulatory submission, to make patient-safety or product-security decisions, or as evidence of compliance. The example systems, devices and assessments in this repository are fictional.
+
 An interactive, single-file tool for mapping the attack paths of a system or device and turning lab work into a documented assessment. Built for teaching: students link entry vectors, findings, capabilities and consequences into a visual chain, then rate, test and report on it. Inspired by MITRE ATT&CK and the Cyber Kill Chain.
 
 ## Usage
