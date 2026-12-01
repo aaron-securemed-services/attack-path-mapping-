@@ -1,5 +1,8 @@
 # attack-path-mapping-
 
+> [!WARNING]
+> **For learning purposes only. This tool has not been validated for industry or regulatory use.**
+
 An interactive, single-file tool for mapping the attack paths of a system or device and turning lab work into a documented assessment. Built for teaching: students link entry vectors, findings, capabilities and consequences into a visual chain, then rate, test and report on it. Inspired by MITRE ATT&CK and the Cyber Kill Chain.
 
 ## Usage
