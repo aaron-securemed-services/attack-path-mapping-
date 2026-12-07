@@ -4,6 +4,23 @@
 
 An interactive, single-file tool for mapping the attack paths of a system or device and turning lab work into a documented assessment. Built for teaching: students link entry vectors, findings, capabilities and consequences into a visual chain, then rate, test and report on it. Inspired by MITRE ATT&CK and the Cyber Kill Chain.
 
+## Make it your own
+
+This is a free, public tool from [SecureMed Services](https://www.securemed.services),
+released under the [MIT License](LICENSE). You are welcome to fork it and build your own
+version, more specific to what you want to achieve: your own device examples, rules or
+scoring, a report layout that fits your course or team, or your own branding.
+
+1. Click **Fork** at the top of this page to copy the repository into your own GitHub
+   account, or download it as a zip.
+2. Make your changes in your copy. Everything is in `attack-path-mapper.html`. The node types, severity
+   levels, ATT&CK tactics and techniques, and CWE list are plain JavaScript constants
+   (`TYPES`, `SEV`, `TACTICS`, `TECH`, `CWES`) near the top of its script.
+3. Keep the `LICENSE` file and its copyright notice in your version.
+
+A version you change is your own: the learning-purposes-only warning above applies to it
+as well, and SecureMed Services has not reviewed it.
+
 ## Usage
 
 Open **`attack-path-mapper.html`** in any modern browser. No install, no server, no network — everything runs locally in one file, so it works offline in an isolated lab. Nothing you enter leaves the browser.
@@ -61,3 +78,7 @@ Status, severity, impact, AND gates and mitigations are all drawn on the nodes, 
 - The built-in ATT&CK technique and CWE lists are a reference subset for quick mapping; any ID or free text can be typed. Check attack.mitre.org and cwe.mitre.org for the full catalogues.
 - The risk score is a simple teaching model, not a substitute for a formal risk-management process.
 - Use it only for systems you are authorised to test.
+
+## License
+
+[MIT](LICENSE). Copyright (c) 2026 SecureMed Services Corp.
