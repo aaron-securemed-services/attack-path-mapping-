@@ -564,23 +564,25 @@ function cvssScore(m){
 function sevFromCvss(s){ return s>=9?"critical":s>=7?"high":s>=4?"medium":s>0?"low":"info"; }
 
 /* ---------- data normalisation (also guards loaded files) ---------- */
+// own keys only: "constructor", "__proto__" etc. must not pass as a known value
+const has = (obj,k) => typeof k==="string" && Object.prototype.hasOwnProperty.call(obj,k);
 function normalizeNode(n){
   const str = v => v==null ? "" : String(v);
   const num = (v,lo,hi,d) => { v=Number(v); return isFinite(v) ? Math.min(hi,Math.max(lo,v)) : d; };
   const o = {
     id: str(n.id) || uid("n"),
-    type: TYPES[n.type] ? n.type : "finding",
+    type: has(TYPES,n.type) ? n.type : "finding",
     label: str(n.label), x: num(n.x,-1e5,1e5,0), y: num(n.y,-1e5,1e5,0),
     enabled: n.enabled!==false, note: str(n.note),
-    technique: str(n.technique), tactic: TACTICS[n.tactic] ? n.tactic : "",
+    technique: str(n.technique), tactic: has(TACTICS,n.tactic) ? n.tactic : "",
     gate: n.gate==="and" ? "and" : "or", mitigation: str(n.mitigation),
-    status: STATUS[n.status] ? n.status : "suspected",
-    severity: SEV[n.severity] ? n.severity : "",
+    status: has(STATUS,n.status) ? n.status : "suspected",
+    severity: has(SEV,n.severity) ? n.severity : "",
     exploit: Math.round(num(n.exploit,0,5,0)), cwe: str(n.cwe),
     cvssVector: str(n.cvssVector), cvss: null,
     evidence: str(n.evidence), remediation: str(n.remediation),
-    impact: Math.round(num(n.impact,0,5,0)), impactCat: IMPACT_CAT[n.impactCat] ? n.impactCat : "",
-    access: ACCESS[n.access] ? n.access : "",
+    impact: Math.round(num(n.impact,0,5,0)), impactCat: has(IMPACT_CAT,n.impactCat) ? n.impactCat : "",
+    access: has(ACCESS,n.access) ? n.access : "",
   };
   const m = cvssParse(o.cvssVector);
   if(m) o.cvss = cvssScore(m);
@@ -1492,7 +1494,7 @@ function publishReport(){
   const para=s=>e(s.trim()).replace(/\n/g,"<br>");
   const metaRows=[["Target",m.target],["Assessor(s)",m.assessor],["Date",m.date]].filter(r=>r[1].trim()).map(r=>`<div><span>${r[0]}</span>${e(r[1])}</div>`).join("");
   const pathsHtml = a.paths.length
-    ? a.paths.map((p,i)=>`<li><span class="i">#${i+1}</span>${pill(p.risk)} ${p.ids.map(id=>{const n=a.byId.get(id);return `<span class="ch t-${n.type}">${e(nm(n))}</span>`;}).join('<span class="ar">▸</span>')}${andNotes(p.ids,a).map(x=>`<div class="note">＋ ${e(x.node)} also requires: ${e(x.needs.join(", "))}</div>`).join("")}</li>`).join("")
+    ? a.paths.map((p,i)=>`<li><span class="i">#${i+1}</span>${pill(p.risk)} ${p.ids.map(id=>{const n=a.byId.get(id);return `<span class="ch t-${e(n.type)}">${e(nm(n))}</span>`;}).join('<span class="ar">▸</span>')}${andNotes(p.ids,a).map(x=>`<div class="note">＋ ${e(x.node)} also requires: ${e(x.needs.join(", "))}</div>`).join("")}</li>`).join("")
     : `<li class="muted">No complete entry-to-consequence paths.</li>`;
   const fs=sortedFindings(a), ref=i=>"F-"+String(i+1).padStart(2,"0");
   const sevTag=n=>n.severity?`<span class="rp b-${n.severity}">${SEV[n.severity].label}</span>`:`<span class="muted">–</span>`;
